@@ -37,7 +37,7 @@ gem "bootsnap", require: false
 # gem "image_processing", "~> 1.2"
 
 # i18n日本語化設定 rails8.1.xのため、8.1.0を採用
-gem "rails-i18n", "~> 8.1.0"
+gem "rails-i18n", "~> 8.1.1"
 
 # i18n日本語化設定 devise専用のgem
 gem "devise-i18n"
