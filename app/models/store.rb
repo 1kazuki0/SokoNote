@@ -11,9 +11,14 @@ class Store < ApplicationRecord
   belongs_to :user
   has_many :purchases, dependent: :nullify # store削除時にpurchases.store_idをnil
 
-  # --- ransack設定 Itemモデルのnameカラムのみ検索許可 ---
+  # --- ransack設定 Storeモデルのnameカラムのみ検索許可 ---
   def self.ransackable_attributes(auth_object = nil)
     %w[name]
+  end
+
+  # --- ransack設定 Storeモデルの関連テーブル経由の検索は許可しない（ransack 6から明示的な定義が必須） ---
+  def self.ransackable_associations(auth_object = nil)
+    []
   end
 
   private
