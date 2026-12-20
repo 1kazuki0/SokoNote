@@ -28,7 +28,10 @@ threads_count = ENV.fetch("RAILS_MAX_THREADS", 3)
 threads threads_count, threads_count
 
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
-port ENV.fetch("PORT", 3000)
+# 待ち受けアドレスはIPv4の0.0.0.0に固定する
+# puma 8から、アドレスを省略した場合の本番の初期値が、IPv6が使える環境ではIPv6の「::」に変わるため
+# （Renderは0.0.0.0での待ち受けを求めている。puma 7以前の初期値も0.0.0.0なので、これまでと同じ動作）
+port ENV.fetch("PORT", 3000), "0.0.0.0"
 
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart
