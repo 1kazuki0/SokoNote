@@ -3,8 +3,6 @@ services:
   db:
     # postgresQLの既存イメージをそのまま使用
     image: postgres:17.7
-    # コンテナを常に自動再起動
-    restart: always
     # コンテナ内で使える環境変数の設定
       # タイムゾーンを日本に設定
       # DBにログインするパスワード
