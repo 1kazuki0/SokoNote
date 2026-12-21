@@ -1,5 +1,5 @@
 # Rubyのバージョン指定
-FROM ruby:3.4.8
+FROM ruby:3.4.13
 
 # 文字コードをUTF-8に設定（日本語を正しく扱うため）
 ENV LANG C.UTF-8

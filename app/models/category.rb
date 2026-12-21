@@ -14,6 +14,11 @@ class Category < ApplicationRecord
     %w[id]
   end
 
+  # --- ransack設定 Categoryモデルの関連テーブル経由の検索は許可しない（ransack 6から明示的な定義が必須） ---
+  def self.ransackable_associations(auth_object = nil)
+    []
+  end
+
   private
 
   # --- 前後の空白削除と空ならnilにする処理 ---
